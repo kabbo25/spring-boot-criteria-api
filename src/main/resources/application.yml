@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: criteria-api-demo
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/my_database
+    username: root
+    password: my-secret-pw
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+    open-in-view: false
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    com.example.criteriaapi: DEBUG
+
+server:
+  port: 8080
